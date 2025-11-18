@@ -1,0 +1,38 @@
+﻿# CMakeList.txt : CMake project for FileExploreMini, include source and define
+# project specific logic here.
+#
+
+cmake_minimum_required (VERSION 3.10)
+
+# Enable Hot Reload for MSVC compilers if supported.
+if (POLICY CMP0141)
+  cmake_policy(SET CMP0141 NEW)
+  set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
+endif()
+
+project ("FileExploreMini")
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+
+find_package(fmt CONFIG REQUIRED)
+find_package(imgui CONFIG REQUIRED)
+find_package(implot CONFIG REQUIRED)
+find_package(glfw3 CONFIG REQUIRED)
+find_package(OpenGL REQUIRED)
+
+# Add source to this project's executable.
+add_executable (FileExploreMini "FileExploreMini.cpp" "FileExploreMini.h" "render.h" "render.cpp")
+
+target_link_libraries(FileExploreMini PRIVATE fmt::fmt)
+target_link_libraries(FileExploreMini PRIVATE glfw)
+target_link_libraries(FileExploreMini PRIVATE OpenGL::GL)
+target_link_libraries(FileExploreMini PRIVATE imgui::imgui)
+target_link_libraries(FileExploreMini PRIVATE implot::implot)
+
+if (CMAKE_VERSION VERSION_GREATER 3.12)
+  set_property(TARGET FileExploreMini PROPERTY CXX_STANDARD 20)
+endif()
+
+# TODO: Add tests and install targets if needed.
