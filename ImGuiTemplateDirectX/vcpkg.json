@@ -1,0 +1,18 @@
+{
+    "dependencies": [
+        "directx-dxc",
+        "directx-headers",
+        "directxmath",
+        "directxtk12",
+        "fmt",
+        {
+            "name": "imgui",
+            "features": [
+                "docking-experimental",
+                "win32-binding",
+                "dx12-binding"
+            ]
+        },
+        "implot"
+    ]
+}
